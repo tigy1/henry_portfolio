@@ -1,0 +1,325 @@
+:root { color-scheme: only light; }
+[hidden] { display: none !important; }
+
+button, [role="tab"] { cursor: pointer; }
+header a[aria-current="page"] { color: hsl(var(--foreground)); }
+.image-viewer { max-width: 96vw; width: fit-content; max-height: 94vh; border: 1px solid hsl(var(--border)); border-radius: 10px; padding: 36px 12px 12px; background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.image-viewer::backdrop { background: #000b; backdrop-filter: blur(4px); }
+.image-viewer img { max-width: 90vw; max-height: 82vh; object-fit: contain; }
+.image-viewer button { position: absolute; right: 12px; top: 5px; font-size: 22px; }
+@media(max-width: 400px) {
+  .hero-copy > p:first-of-type { white-space: normal; }
+}
+
+.prose { --tw-prose-body: #7d7170; --tw-prose-headings: #7d7170; --tw-prose-lead: #7d7170; --tw-prose-links: #7d7170; --tw-prose-bold: #7d7170; --tw-prose-counters: #7d7170; --tw-prose-bullets: #7d7170; --tw-prose-quotes: #7d7170; --tw-prose-captions: #7d7170; }
+
+[role="tablist"] { background-color: #7d7170; }
+[role="tab"][aria-selected="false"] { color: #EDE3CE; }
+img[alt="AI4Business logo"] { transform: translateY(3px) scale(1.6445); transform-origin: center; }
+
+/* Home content expands 20% beyond each side of the previous 44rem content area. */
+.home-width { max-width: 65.6rem; }
+/* Three 21.5rem cards and two 1rem gaps, with 2rem page padding per side. */
+.projects-width { max-width: 70.5rem; }
+@media (min-width: 640px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 21.5rem)); }
+}
+@media (min-width: 1128px) {
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 21.5rem)); }
+}
+
+/* Let panel bullet text use the full available width while preserving padding. */
+[role="tabpanel"] .prose { max-width: none; }
+/* Project technology tags and action buttons. */
+.project-grid .bg-secondary,
+.project-grid .bg-primary { background-color: #cfd1aa; }
+
+/* Give the introduction room to reach beyond the midpoint of the tabs. */
+.hero-copy { width: 60%; max-width: 100%; }
+.hero-copy > p { max-width: none; text-wrap: wrap; }
+@media (max-width: 639px) {
+  .hero-copy { width: 100%; }
+}
+
+/* Keep the university tagline together when desktop space is available. */
+@media (min-width: 768px) {
+  .hero-copy { width: 100%; }
+  .hero-copy > p:last-of-type { white-space: nowrap; }
+}
+
+@media (max-width: 639px) { .hero-tagline { white-space: normal !important; text-wrap: wrap !important; } }
+
+/* Increase the home name by 10px at both heading breakpoints. */
+.hero-copy h1 { font-size: 56px; }
+@media (min-width: 640px) { .hero-copy h1 { font-size: 68px; } }
+.project-detail { min-height: 55vh; }
+
+.project-card { position: relative; transition: border-color .15s; }
+.project-card h3 { transition: color .15s; }
+.project-card:hover, .project-card:focus-within { border-color: #bba770; }
+.project-card:hover h3, .project-card:focus-within h3 { color: #bba770; }
+.card-surface-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.project-card .bg-primary { position: relative; z-index: 2; }
+.project-card .prose { max-width: none; width: 100%; text-wrap: wrap; }
+.project-card .prose p { text-wrap: wrap; }
+.project-heading-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.project-heading-row time { white-space: nowrap; }
+.motor-project-card .project-thumbnail, .motor-project-card .project-thumbnail img { width: 100%; height: 176px; }
+.motor-project-card .project-thumbnail img { object-fit: contain; }
+
+/* Keep each project card fitted to its remaining content. */
+.project-grid { align-items: start; }
+
+.tabs-shell { position: relative; }
+.hero-cat { position: absolute; width: 200px; height: auto; right: 24px; bottom: calc(100% - 14px); z-index: 1; pointer-events: none; mix-blend-mode: multiply; }
+.battery-project-card .project-thumbnail, .battery-project-card .project-thumbnail img { width: 100%; height: 176px; }
+.battery-project-card .project-thumbnail img { object-fit: contain; }
+@media (max-width: 639px) { .hero-cat { width: 120px; right: 12px; bottom: calc(100% - 8px); } }
+
+/* Center the enlarged cat over the Education half of the tab bar. */
+.hero-cat { width: 260px; right: auto; left: 75%; transform: translateX(-50%); bottom: calc(100% - 18px); }
+@media (max-width: 639px) { .hero-cat { width: 156px; right: auto; left: 75%; bottom: calc(100% - 11px); } }
+/* All rows and cards share the height required by the longest project. */
+.project-grid { align-items: stretch; grid-auto-rows: 1fr; }
+.project-grid > .project-card { height: 100%; min-width: 0; }
+/* Use the source image's transparent padding for a modest, unclipped zoom. */
+.battery-project-card .project-thumbnail img { transform: scale(1.12); transform-origin: center; }
+
+.hero-cat { width: 299px; left: calc(75% - 25px); bottom: calc(100% - 23px); }
+@media (max-width: 639px) { .hero-cat { width: 179.4px; left: calc(75% - 25px); bottom: calc(100% - 16px); } }
+/* Shared content tracks align technology tags without unused bottom padding. */
+.project-grid > a.project-card { display: grid; grid-template-rows: auto 1fr auto; }
+.project-grid > a.project-card > div:last-child { padding-bottom: 16px; }
+.project-card .prose p { margin-top: 0; margin-bottom: 0; }
+
+.project-card:hover, .project-card:focus-within { border-color: #bba770; }
+a[href$="resume.pdf"] button:hover,
+a[download="Henry_To_Resume.pdf"] button:hover { background-color: #e4d1a6; color: #7d7170; }
+
+.hero-cat { pointer-events: auto; cursor: pointer; border: 0; background: transparent; padding: 0; line-height: 0; }
+.hero-cat img { display: block; width: 100%; height: auto; }
+.hero-cat:focus-visible { outline: 2px solid #aa9667; outline-offset: 4px; }
+
+[role="tabpanel"] a:hover h2 { color: #bba770; }
+
+/* The cropped GIF has no bottom padding: rest it on the tab bar. */
+.hero-cat { bottom: 100%; }
+
+.hero-cat { width: 254.15px; }
+@media (max-width: 639px) { .hero-cat { width: 152.49px; } }
+.new-project-card .project-thumbnail, .new-project-card .project-thumbnail img { width: 100%; height: 176px; }
+.new-project-card .project-thumbnail img { object-fit: contain; }
+
+.new-project-card img[alt="Micromouse Robot"] { transform: scale(1.15); transform-origin: center; }
+
+/* Fill the complete SDSU logo frame with white, including letterboxed areas. */
+img[alt="San Diego State University"] { background-color: #fff; }
+
+
+/* Two equally sized project columns on desktop, one on narrow screens. */
+@media (min-width: 640px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.project-detail-title { font-size: 30px; }
+
+/* Project detail pages share the home page width and the portfolio palette. */
+.project-detail-title { font-size: 50px; line-height: 1.12; overflow-wrap: break-word; }
+.motor-showcase { display: flex; flex-direction: column; gap: 52px; padding-top: 4px; font-size: 15px; line-height: 1.8; }
+.showcase-section { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.motor-showcase h2 { font-family: var(--font-serif); font-size: 30px; line-height: 1.2; letter-spacing: .015em; }
+.showcase-copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.motor-showcase figure { margin: 0; min-width: 0; }
+.showcase-figure-link { display: block; overflow: hidden; border: 1px solid #aa9667; border-radius: 10px; background: #fff; }
+.showcase-figure-link:hover, .showcase-figure-link:focus-visible { border-color: #bba770; outline-offset: 4px; }
+.showcase-figure-link img { width: 100%; height: auto; display: block; }
+.motor-showcase figcaption { margin-top: 12px; font-size: 12px; line-height: 1.5; text-align: center; }
+.schematic-figures { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 0 0 8px; }
+.pcb-layout, .firmware-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: start; }
+.pcb-figures { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.firmware-layout figure { width: 100%; max-width: 420px; justify-self: center; }
+.data-flow { margin-top: 12px; }
+.data-flow h3 { font-size: 21px; font-weight: 600; margin-bottom: 24px; }
+.flow-steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 28px; }
+.flow-steps > li { position: relative; padding: 22px 24px; border: 1px solid #aa9667; border-radius: 10px; background: hsl(var(--card)); min-width: 0; }
+.flow-steps > li + li::before { content: "↓"; position: absolute; top: -28px; left: 24px; height: 28px; line-height: 28px; color: #7d7170; }
+.flow-steps h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.motor-showcase code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; }
+.motor-showcase pre { margin: 12px 0; padding: 14px 16px; border: 1px solid #aa9667; border-radius: 6px; background: hsl(var(--background)); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.flow-repeat { margin-top: 8px; font-size: 13px; }
+@media (min-width: 900px) {
+  .schematic-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .pcb-layout, .firmware-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; }
+}
+
+/* Tighter spacing and natural document-style text flow around figures. */
+.motor-showcase { gap: 26px; padding-top: 2px; }
+.showcase-section { gap: 12px; }
+.motor-showcase h2 { font-size: 40px; }
+.showcase-copy { gap: 10px; }
+.pcb-wrap, .firmware-wrap { display: flow-root; }
+.pcb-wrap > p, .firmware-wrap > p { margin: 0 0 10px; }
+.pcb-wrap .pcb-figures { margin: 0 0 18px; gap: 14px; }
+.firmware-wrap > figure { margin: 0 auto 18px; max-width: 420px; }
+.plain-data-flow { margin-top: 6px; }
+.plain-data-flow h3 { font-size: 31px; line-height: 1.25; margin-bottom: 12px; }
+.plain-data-flow p { margin: 0 0 10px; }
+.image-viewer { padding: 12px; }
+@media (min-width: 900px) {
+  .pcb-wrap .pcb-figures { float: right; width: 44%; margin: 0 0 14px 32px; }
+  .firmware-wrap > figure { float: right; width: 44%; margin: 0 0 14px 32px; }
+}
+
+/* Start data flow beside the figure; clear only the longer host stage. */
+.plain-data-flow { clear: none; margin-top: 18px; padding-top: 0; }
+.plain-data-flow h3 { font-family: var(--font-serif); font-size: 25px; line-height: 1.2; letter-spacing: .015em; font-weight: 400; margin-bottom: 12px; }
+.plain-data-flow .flow-label { margin: 0 0 6px; }
+.function-calls { border-left: 1px solid #7d7170; padding-left: 14px; }
+.plain-data-flow .function-calls p { margin: 0; }
+.plain-data-flow .flow-arrow { margin: 8px 0; }
+/* Match caption-to-image and caption-to-following-text spacing. */
+.pcb-wrap .pcb-figures { gap: 24px; margin-bottom: 24px; }
+@media (min-width: 900px) {
+  .plain-data-flow .flow-host { clear: both; padding-top: 0; }
+  .firmware-wrap > figure { margin-bottom: 2px; }
+  .pcb-wrap .pcb-figures { margin-bottom: 24px; }
+}
+
+/* Torpico showcase follows the document with paired PCB views. */
+.torpico-hero { width: min(100%, 600px); }
+.torpico-hero img { display: block; width: 100%; height: auto; }
+.torpico-pcb-figures { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 640px) {
+  .torpico-pcb-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+}
+
+/* Intro figures sit side by side with aligned captions, then stack on mobile. */
+.torpico-intro-figures { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: end; }
+.torpico-intro-figures .torpico-hero { width: 100%; }
+@media (min-width: 640px) {
+  .torpico-intro-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+}
+
+/* Keep both introductory images near 300px high; trim only AUV transparency. */
+.torpico-intro-figures { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.torpico-intro-figures > figure, .torpico-intro-figures .torpico-hero { width: fit-content; max-width: 100%; }
+.torpico-auv-crop { position: relative; overflow: hidden; width: 487.13px; max-width: 100%; aspect-ratio: 833 / 513; }
+.torpico-hero .torpico-auv-crop img { position: absolute; max-width: none; width: 245.8583%; height: 142.1053%; left: -72.8691%; top: -26.5107%; }
+.torpico-intro-figures > figure:not(.torpico-hero) .showcase-figure-link { width: 400px; max-width: 100%; }
+.torpico-intro-figures > figure:not(.torpico-hero) img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+
+/* Borderless figures on project detail pages. */
+.project-detail .showcase-figure-link,
+.project-detail .torpico-auv-crop { border: 0; }
+.project-detail a.torpico-auv-crop,
+.project-detail a.showcase-figure-link { display: block; cursor: zoom-in; }
+.project-detail a[data-project-image]:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.image-viewer img { border: 0; }
+.extended-showcase .showcase-pair,
+.extended-showcase .showcase-photo-row { display: grid; gap: 24px; align-items: start; }
+.extended-showcase .showcase-photo-row { align-items: end; }
+.extended-showcase .showcase-photo-row img { max-height: 300px; object-fit: contain; }
+.extended-showcase .showcase-demo { max-width: 470px; }
+@media (min-width: 760px) {
+  .extended-showcase .showcase-pair { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; }
+  .extended-showcase .showcase-photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+}
+
+/* Micromouse firmware figures and text. */
+.extended-showcase .micromouse-pin-layout { width: min(100%, 270px); justify-self: center; }
+.extended-showcase h3#flood-fill-title { font: 400 25px/1.2 var(--font-serif); letter-spacing: .015em; }
+.micromouse-flood-wrap { display: flow-root; }
+.micromouse-flood-wrap > figure { margin-bottom: 12px; }
+.micromouse-flood-wrap > .showcase-copy { display: block; }
+.micromouse-flood-wrap > .showcase-copy p + p { margin-top: 10px; }
+@media (min-width: 760px) {
+  .micromouse-flood-wrap > figure { float: right; width: min(40%, 420px); margin-left: 28px; }
+}
+
+/* Pair LED board figures at their natural aspect ratios. */
+.extended-showcase .led-figure-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: end;
+  width: 100%;
+  margin-inline: auto;
+}
+.extended-showcase .led-intro-row { max-width: 620px; }
+.extended-showcase .led-firmware-row { max-width: 740px; }
+.led-figure-row .showcase-figure-link { background: transparent; }
+.extended-showcase .led-figure-row img { width: 100%; height: auto; max-height: none; }
+@media (min-width: 640px) {
+  .extended-showcase .led-intro-row { grid-template-columns: minmax(0, .725fr) minmax(0, 1.277fr); }
+  .extended-showcase .led-firmware-row { grid-template-columns: minmax(0, 1.186fr) minmax(0, 1.333fr); }
+}
+
+/* LED board figure sizing and desktop spacing. */
+.extended-showcase .led-pcb-figure { width: 67%; margin-inline: auto; }
+@media (min-width: 640px) {
+  .extended-showcase .led-figure-row { column-gap: 32px; }
+  .extended-showcase .led-intro-row { max-width: 632px; }
+  .extended-showcase .led-firmware-row { max-width: 752px; }
+}
+
+/* Align image tops and center the two LED figures in equal columns. */
+.extended-showcase .led-pcb-figure { width: 100%; }
+.extended-showcase .led-figure-row {
+  max-width: none;
+  align-items: start;
+  container-type: inline-size;
+}
+.extended-showcase .led-figure-row .showcase-figure-link { width: fit-content; margin-inline: auto; }
+.extended-showcase .led-figure-row img { width: auto; max-width: 100%; height: auto; max-height: 300px; }
+.extended-showcase .micromouse-pin-layout,
+.extended-showcase .micromouse-flood-wrap > figure {
+  width: min(100%, 243px);
+  margin-inline: auto;
+}
+@media (min-width: 640px) {
+  .extended-showcase .led-figure-row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; }
+  .extended-showcase .led-figure-row img { height: min(300px, 34cqw); max-height: none; }
+}
+@media (min-width: 760px) {
+  .extended-showcase .micromouse-pin-layout { justify-self: end; }
+  .extended-showcase .micromouse-pin-layout,
+  .extended-showcase .micromouse-flood-wrap > figure { width: 270px; margin-right: 0; }
+  .extended-showcase .micromouse-flood-wrap > figure { margin-left: 28px; }
+}
+
+@media (min-width: 640px) {
+  .extended-showcase .led-intro-row > figure:first-child { transform: translateX(-40px); }
+  .extended-showcase .led-intro-row > figure:nth-child(2) { transform: translateX(-48px); }
+  .extended-showcase .led-firmware-row > figure:nth-child(2) { transform: translateX(-13px); }
+}
+@media (min-width: 760px) {
+  /* Match the firmware figure column to the restored flood-fill figure width. */
+  .extended-showcase #firmware-title + .showcase-pair:has(> .micromouse-pin-layout) {
+    grid-template-columns: minmax(0, 1fr) min(36%, 378px);
+    gap: 28px;
+  }
+  .extended-showcase .micromouse-pin-layout { width: 100%; }
+  .extended-showcase .micromouse-flood-wrap > figure { width: min(36%, 378px); }
+}
+
+/* Let the page color show through the transparent PCB renders. */
+[aria-labelledby="pcb-title"] .showcase-figure-link { background: transparent; }
+
+/* Center the Projects heading and cards in a narrower column. */
+@media (min-width: 768px) {
+  article:has(> .project-grid) { width: 81%; margin-inline: auto; }
+}
+
+/* Keep the portrait photo compact beside the Micromouse overview. */
+.micromouse-overview > figure {
+  width: min(100%, 250px);
+  justify-self: center;
+}
+@media (min-width: 760px) {
+  .micromouse-overview > figure { justify-self: end; }
+}
+
+@media (min-width: 760px) {
+  .extended-showcase .micromouse-overview {
+    grid-template-columns: minmax(0, 1fr) min(29%, 250px);
+    gap: 24px;
+  }
+  .micromouse-overview > figure { width: 100%; }
+}

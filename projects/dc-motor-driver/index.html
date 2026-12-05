@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link as="font" crossorigin="" href="../../_next/static/media/097a874ebc292602-s.p.woff2" rel="preload" type="font/woff2">
+    <link as="font" crossorigin="" href="../../_next/static/media/e4af272ccee01ff0-s.p.woff2" rel="preload" type="font/woff2">
+    <link data-precedence="next" href="../../_next/static/css/dc5b46ccb72ba2ac.css" rel="stylesheet">
+    <title>Henry To Portfolio</title>
+    <link href="../../local.css?v=60" rel="stylesheet">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="../../favicon.png" type="image/png">
+    <meta name="description" content="Henry To's portfolio — firmware and PCB designer studying computer engineering at San Diego State University.">
+    <meta name="author" content="Henry To">
+    <meta property="og:title" content="Henry To Portfolio">
+    <meta property="og:description" content="Firmware, PCB design, and computer engineering projects by Henry To.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Henry To Portfolio">
+    <meta name="twitter:description" content="Firmware, PCB design, and computer engineering projects by Henry To.">
+  </head>
+  <body class="min-h-screen bg-background font-sans antialiased __variable_8b3a0b __variable_a437ee">
+    <header class="sticky top-0 z-50 bg-background/75 backdrop-blur-sm">
+      <div class="mx-auto home-width px-8 py-6">
+        <nav class="flex items-center justify-between">
+          <ul class="flex gap-4 sm:gap-8">
+            <li class="link">
+              <a href="../../index.html" title="Portfolio overview and recent projects">home</a>
+            </li>
+            <li class="link">
+              <a href="../index.html" title="Portfolio projects showcase">projects</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <div class="mx-auto flex home-width flex-col px-8">
+      <main class="grow project-detail" aria-label="DC Motor Driver project">
+        <article class="mt-8 flex flex-col gap-8 pb-8">
+          <h1 class="title project-detail-title">DC Motor Driver</h1>
+          <div class="motor-showcase">
+            <section class="showcase-section" aria-labelledby="overview-title">
+              <h2 id="overview-title">Overview</h2>
+              <p>The purpose of this project is to replicate an obsolete DC brushed motor driver for ROV applications. Alongside a high power H-Bridge design to control the motors bidirectionally, the board acts as a slave device over I2C to respond to motor commands and features ample safety features such as temperature readings, current &amp; voltage monitoring, on-board fuses, and reverse-polarity protection. The logic handling and PWM generation on the board will be controlled by the STM32G431KBTx ARM MCU for its high-resolution ADCs and timers, as well as its small 32-pin package size. Electrical requirements for such a board feature a 12VDC to 35VDC input range and a continuous power rating of &gt;150W. Board dimensions are constrained to 52mm x 21mm.</p>
+            </section>
+            <section class="showcase-section" aria-labelledby="schematic-title">
+              <h2 id="schematic-title">Schematic Layout</h2>
+              <div class="schematic-figures">
+                <figure>
+                  <a class="showcase-figure-link" data-project-image="" href="../../img/dc-motor-driver/power-control.png" aria-label="Enlarge Figure 2.1: Power Control">
+                    <img src="../../img/dc-motor-driver/power-control.png" alt="Power Control" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>Figure 2.1: Power Control</figcaption>
+                </figure>
+                <figure>
+                  <a class="showcase-figure-link" data-project-image="" href="../../img/dc-motor-driver/mcu.png" aria-label="Enlarge Figure 2.2: MCU">
+                    <img src="../../img/dc-motor-driver/mcu.png" alt="MCU" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>Figure 2.2: MCU</figcaption>
+                </figure>
+                <figure>
+                  <a class="showcase-figure-link" data-project-image="" href="../../img/dc-motor-driver/gate-driver-h-bridge.png" aria-label="Enlarge Figure 2.3: Gate Driver + H-Bridge">
+                    <img src="../../img/dc-motor-driver/gate-driver-h-bridge.png" alt="Gate Driver + H-Bridge" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>Figure 2.3: Gate Driver + H-Bridge</figcaption>
+                </figure>
+              </div>
+              <div class="showcase-copy">
+                <p>The design of this board, required to drive a single DC motor, revolves around a four-60V N-MOSFET H-bridge setup controlled by a high-side gate driver.</p>
+                <p>In terms of the power supply, the schematic is expected to receive 12-28 VDC externally. A buck switching regulator setup, with the AP64060WU-7, is used to largely step down the 12-28V input voltage to 10V in order to supply the High-Side Gate Driver. For all other ICs and components, a TLV76133DCYR LDO is used to drop 10V to a steady 3V3 level. The high voltage drop through heat dissipation from the LDO shouldn’t be a point of concern, as the total current draw from all the ICs supplied by 3V3 isn’t significantly high.</p>
+                <p>Safety features implemented on the board include reverse-polarity protection with a P-MOSFET and 10V Zener Diode setup, overcurrent and stall protection through both a fuse and current sensing for firmware, dedicated PWR (for 3V3 and 10V) and debugging LEDs, voltage detection for overvoltage &amp; undervoltage protection handled in firmware, and temperature sensing recording ambient and copper heat fluctuations near the motors.</p>
+              </div>
+            </section>
+            <section class="showcase-section" aria-labelledby="pcb-title">
+              <h2 id="pcb-title">PCB Design</h2>
+              <div class="pcb-wrap">
+                <div class="pcb-figures">
+                  <figure>
+                    <a class="showcase-figure-link" data-project-image="" href="../../img/dc-motor-driver/pcb-signal-side-transparent.png" aria-label="Enlarge Figure 3.1: PCB Signal Side">
+                      <img src="../../img/dc-motor-driver/pcb-signal-side-transparent.png" alt="PCB Signal Side" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Figure 3.1: PCB Signal Side</figcaption>
+                  </figure>
+                  <figure>
+                    <a class="showcase-figure-link" data-project-image="" href="../../img/dc-motor-driver/pcb-high-power-side-transparent.png" aria-label="Enlarge Figure 3.2: PCB High Power Side">
+                      <img src="../../img/dc-motor-driver/pcb-high-power-side-transparent.png" alt="PCB High Power Side" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Figure 3.2: PCB High Power Side</figcaption>
+                  </figure>
+                </div>
+                <p>The board layout design features a four-layer stackup of signal/gnd, gnd, gnd, pwr/signal. 3V3 power is distributed on the top layer and is separated from the noisy 10V and 28V switching that’s routed on the bottom signal layer. Two GND planes are used to provide low-impedance return paths as close as possible to both signal planes due to the wide dielectric between planes 2 &amp; 3, to maintain competent self-sufficient heat-sinking capabilities, and to properly shield signal traces from the top layer from noisy high-frequency switching produced by the H-Bridge and buck converter designs below.</p>
+                <p>Instead of a common dedicated power plane for all high-power applications (28V &amp; 10V), power is routed on the bottom plane in the form of copper pour power zones. The zones act as wide traces, allowing a low-impedance route that can carry high current with minimized temperature rise. This also avoids the inconvenience of having to route high current through current-limiting copper vias, and allows room for another ground plane.</p>
+                <p>The top plane is prioritized with copper pour tied to GND for further heat sinking and low-impedance paths, since all low-voltage components are routed here, not requiring wide traces. The biggest region of concern for temperature rise is around the H-Bridge, which is dedicated to a large copper pour GND region with generous via-stitching for sufficient current-carrying capacity through planes. For this reason, the temperature sensor is placed on the 28V copper pour adjacent to the H-Bridge PWR input, where it’ll most accurately pick up the motor's ambient temperature.</p>
+              </div>
+            </section>
+            <section class="showcase-section" aria-labelledby="firmware-title">
+              <h2 id="firmware-title">Firmware</h2>
+              <div class="firmware-wrap">
+                <figure>
+                  <a class="showcase-figure-link" data-project-image="" href="../../img/dc-motor-driver/stm32-pin-layout.png" aria-label="Enlarge Figure 4.1: STM32 Pin Layout">
+                    <img src="../../img/dc-motor-driver/stm32-pin-layout.png" alt="STM32 Pin Layout" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>Figure 4.1: STM32 Pin Layout</figcaption>
+                </figure>
+                <p>STM32 Firmware functionality is broken up into highly modularized blocks (i2c.c, adc.c, motors.c, temperature.c, main.c), and all functions are run and processed within one while() loop in main. A global typed SystemData struct is used to consolidate temperature, voltage, current, speed, and fault data into one data structure, and is passed around throughout all modules. Only the internal clock is used, and it is configured to be set at 100Mhz. The PWM frequency used for the motors is set to approximately 24,414 Hz.</p>
+                <section class="data-flow plain-data-flow" aria-labelledby="data-flow-title">
+                  <h3 id="data-flow-title">High-Level Data Flow</h3>
+                  <div class="flow-group">
+                    <p class="flow-label">System Initialization</p>
+                    <div class="function-calls">
+                      <p>
+                        <code>motors_init();</code>
+                      </p>
+                      <p>
+                        <code>temp_init();</code>
+                      </p>
+                    </div>
+                  </div>
+                  <p class="flow-arrow" aria-hidden="true">↓</p>
+                  <div class="flow-group flow-host">
+                    <p class="flow-label flow-i2c-label">I2C Master Host Communication (Called once &amp; handled in ISR, not polled)</p>
+                    <div class="function-calls">
+                      <p>
+                        <code>slave_read_write();</code> // initializes communication to read/write w/ I2C</p>
+                      <p>Retrieves &amp; transmits <code>SystemData</code> (faults &amp; speed)</p>
+                    </div>
+                  </div>
+                  <p class="flow-arrow" aria-hidden="true">↓</p>
+                  <div class="flow-group">
+                    <p class="flow-label">
+                      <code>main.c</code> main loop (polling multiple functions that update <code>SystemData</code> through ISR)</p>
+                    <div class="function-calls">
+                      <p>
+                        <code>voltage_read();</code> → updates <code>SystemData.voltage</code>
+                      </p>
+                      <p>
+                        <code>current_read();</code> → updates <code>SystemData.current</code>
+                      </p>
+                      <p>
+                        <code>temp_read();</code> → updates <code>SystemData.temp</code>
+                      </p>
+                    </div>
+                  </div>
+                  <p class="flow-arrow" aria-label="Repeats continuously">↻</p>
+                </section>
+              </div>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+    <footer class="w-full pt-12">
+      <div class="mx-auto flex home-width flex-col items-center justify-center px-8 pb-32 sm:flex-row-reverse sm:justify-between">
+        <section class="flex gap-6">
+          <a class="text-muted-foreground hover:text-foreground" href="https://www.linkedin.com/in/hto06/" rel="noopener noreferrer" target="_blank" title="LinkedIn">
+            <span class="sr-only">LinkedIn</span>
+            <svg aria-hidden="true" class="lucide lucide-linkedin size-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect height="12" width="4" x="2" y="9"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a class="text-muted-foreground hover:text-foreground" href="https://github.com/tigy1" rel="noopener noreferrer" target="_blank" title="GitHub">
+            <span class="sr-only">GitHub</span>
+            <svg aria-hidden="true" class="lucide lucide-github size-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+          </a>
+          <a class="text-muted-foreground hover:text-foreground" href="mailto:henrytsc06@gmail.com" rel="noopener noreferrer" target="_blank" title="Email">
+            <span class="sr-only">Email</span>
+            <svg aria-hidden="true" class="lucide lucide-mail size-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+              <rect height="16" rx="2" width="20" x="2" y="4"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </a>
+        </section>
+        <section class="mt-8 text-center sm:mt-0 sm:text-left">
+          <p class="text-xs text-muted-foreground">© 2026 Henry To | (858) 603 - 8605</p>
+        </section>
+      </div>
+    </footer>
+    <script defer src="../../app.js?v=41"></script>
+  </body>
+</html>

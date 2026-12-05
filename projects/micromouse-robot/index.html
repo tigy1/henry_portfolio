@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link as="font" crossorigin="" href="../../_next/static/media/097a874ebc292602-s.p.woff2" rel="preload" type="font/woff2">
+    <link as="font" crossorigin="" href="../../_next/static/media/e4af272ccee01ff0-s.p.woff2" rel="preload" type="font/woff2">
+    <link data-precedence="next" href="../../_next/static/css/dc5b46ccb72ba2ac.css" rel="stylesheet">
+    <title>Henry To Portfolio</title>
+    <link href="../../local.css?v=63" rel="stylesheet">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="../../favicon.png" type="image/png">
+    <meta name="description" content="Henry To's portfolio — firmware and PCB designer studying computer engineering at San Diego State University.">
+    <meta name="author" content="Henry To">
+    <meta property="og:title" content="Henry To Portfolio">
+    <meta property="og:description" content="Firmware, PCB design, and computer engineering projects by Henry To.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Henry To Portfolio">
+    <meta name="twitter:description" content="Firmware, PCB design, and computer engineering projects by Henry To.">
+  </head>
+  <body class="min-h-screen bg-background font-sans antialiased __variable_8b3a0b __variable_a437ee">
+    <header class="sticky top-0 z-50 bg-background/75 backdrop-blur-sm">
+      <div class="mx-auto home-width px-8 py-6">
+        <nav class="flex items-center justify-between">
+          <ul class="flex gap-4 sm:gap-8">
+            <li class="link">
+              <a href="../../index.html" title="Portfolio overview and recent projects">home</a>
+            </li>
+            <li class="link">
+              <a href="../index.html" title="Portfolio projects showcase">projects</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <div class="mx-auto flex home-width flex-col px-8">
+      <main class="grow project-detail" aria-label="Micromouse Robot project">
+        <article class="mt-8 flex flex-col gap-8 pb-8">
+          <h1 class="title project-detail-title">Micromouse Robot</h1>
+          <div class="motor-showcase extended-showcase">
+            <section class="showcase-section" aria-labelledby="overview-title">
+              <figure style="width:100%">
+                <a class="showcase-figure-link" data-project-image="" href="../../img/micromouse-robot/micromouse-overview-clockwise.gif" aria-label="Enlarge Figure 1.1: Assembled Micromouse Robot">
+                  <img src="../../img/micromouse-robot/micromouse-overview-clockwise.gif" alt="Animated view of the assembled Micromouse robot" width="743" height="354" decoding="async" loading="lazy">
+                </a>
+                <figcaption>Figure 1.1: Assembled Micromouse Robot</figcaption>
+              </figure>
+              <h2 id="overview-title">Overview</h2>
+              <div class="showcase-copy">
+                <p>Micromouse is a timed maze-solving robot competition. My robot uses four infrared emitter–receiver pairs to detect walls, an L293DD H-bridge to drive the motors, and an STM32F405RGTx microcontroller to read sensors and run the control software. Two 3.7 V LiPo batteries power the robot. I simulated the flood-fill algorithm in Python before implementing it on the robot.</p>
+              </div>
+            </section>
+            <section class="showcase-section" aria-labelledby="schematic-title">
+              <h2 id="schematic-title">Schematic Layout</h2>
+              <figure>
+                <a class="showcase-figure-link" data-project-image="" href="../../img/micromouse-robot/schematic.png" aria-label="Enlarge Figure 2.1: Micromouse Full Schematic Design">
+                  <img src="../../img/micromouse-robot/schematic.png" alt="Micromouse Full Schematic Design" loading="lazy" decoding="async">
+                </a>
+                <figcaption>Figure 2.1: Micromouse Full Schematic Design</figcaption>
+              </figure>
+              <div class="showcase-copy">
+                <p>For my first iteration, I kept the schematic simple and focused on getting the robot working before adding an IMU.</p>
+                <p>I chose infrared sensors for wall detection because they are inexpensive, fast, and compact. Their narrow beams suit tight maze corridors, and mounting two diagonally helps detect corners. Time-of-flight sensors offered more information than I needed for wall detection, while the wider beams and larger size of ultrasonic sensors made them harder to fit and use in narrow corridors.</p>
+                <p>The board includes power indicators for the 3.3 V rail and both batteries, battery voltage sensing, a debug LED, and UART pins.</p>
+              </div>
+            </section>
+            <section class="showcase-section" aria-labelledby="pcb-title">
+              <h2 id="pcb-title">PCB Design</h2>
+              <figure>
+                <a class="showcase-figure-link" data-project-image="" href="../../img/micromouse-robot/pcb-top-transparent.png" aria-label="Enlarge Figure 3.1: Micromouse PCB">
+                  <img src="../../img/micromouse-robot/pcb-top-transparent.png" alt="Micromouse PCB" loading="lazy" decoding="async">
+                </a>
+                <figcaption>Figure 3.1: Micromouse PCB</figcaption>
+              </figure>
+              <div class="showcase-copy">
+                <p>The four-layer board uses a signal, ground, power, and signal stackup. The 117 × 85 mm footprint accommodates all components and most routing on the top layer. I spaced the battery holders to balance the robot, separated the microcontroller from the motor drive circuitry, and placed the four IR sensors across the front and sides, with two diagonal sensors for corner detection.</p>
+              </div>
+            </section>
+            <section class="showcase-section" aria-labelledby="firmware-title">
+              <h2 id="firmware-title">Firmware</h2>
+              <div class="showcase-pair">
+                <div class="showcase-copy">
+                  <p>The Micromouse firmware is written in C for an STM32F405RGTx microcontroller. The code is split into modules for motion commands, wheel feedback, motor control, flood fill, and infrared sensing.</p>
+                  <p>The main program drives forward one maze cell or turns in place based on the direction chosen by flood fill. During each move, a SysTick interrupt runs every 1 ms and uses wheel encoder feedback to adjust motor power through a proportional-derivative (PD) controller. The four infrared emitter–receiver pairs measure reflected light to detect walls and update the maze map.</p>
+                  <p>I calibrated the movement targets by manually moving the robot one cell and turning it 90°, then recording the corresponding encoder counts. The firmware uses those counts to measure travel and turns without an IMU.</p>
+                </div>
+                <figure class="micromouse-pin-layout">
+                  <a class="showcase-figure-link" data-project-image="" href="../../img/micromouse-robot/pin-layout.png" aria-label="Enlarge Figure 4.1: STM32 Pin Layout">
+                    <img src="../../img/micromouse-robot/pin-layout.png" alt="STM32 Pin Layout" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>Figure 4.1: STM32 Pin Layout</figcaption>
+                </figure>
+              </div>
+              <section class="showcase-section" aria-labelledby="flood-fill-title">
+                <h3 id="flood-fill-title">Flood-Fill Algorithm</h3>
+                <div class="micromouse-flood-wrap">
+                  <figure>
+                    <a class="showcase-figure-link" data-project-image="" href="../../img/micromouse-robot/flood-fill.gif" aria-label="Enlarge Figure 4.2: Flood-Fill Maze Traversal Simulation">
+                      <img src="../../img/micromouse-robot/flood-fill.gif" alt="Flood-Fill Maze Traversal Simulation" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Figure 4.2: Flood-Fill Maze Traversal Simulation</figcaption>
+                  </figure>
+                  <div class="showcase-copy">
+                    <p>Flood fill uses a breadth-first search to update each cell’s distance to the goal as the robot discovers walls. After reading the IR sensors, the robot records the walls in maze coordinates using its current heading, then picks an open neighboring cell with a lower cost to the goal.</p>
+                    <p>The robot tracks its position and heading after each move. If a route closes off, it can turn around and backtrack toward another route. It repeats this process until it reaches the center of the maze.</p>
+                  </div>
+                  <section class="data-flow plain-data-flow" aria-labelledby="data-flow-title">
+                    <h3 id="data-flow-title">High-Level Data Flow</h3>
+                    <div class="flow-group">
+                      <p class="flow-label">System Initialization</p>
+                      <div class="function-calls">
+                        <p>
+                          <code>initialize_sensors()</code> → configure the four IR sensors, wheel encoders, and motor PWM outputs</p>
+                      </div>
+                    </div>
+                    <p class="flow-arrow" aria-hidden="true">↓</p>
+                    <div class="flow-group">
+                      <p class="flow-label">
+                        <code>main.c</code> main loop (once per maze cell, until the goal is reached)</p>
+                      <div class="function-calls">
+                        <p>
+                          <code>detect_walls()</code> → read the IR sensors and update the wall map</p>
+                        <p>
+                          <code>floodfill()</code> → choose the next direction from the current cell</p>
+                        <p>
+                          <code>pivot_turn()</code> → face that direction if a turn is needed</p>
+                        <p>
+                          <code>move(1)</code> → advance one maze cell</p>
+                        <p>Update the robot’s heading after turning and its cell position after moving forward</p>
+                      </div>
+                    </div>
+                    <p class="flow-arrow" aria-hidden="true">↻</p>
+                    <div class="flow-group">
+                      <p class="flow-label">Motor Feedback (separate SysTick interrupt, every 1 ms)</p>
+                      <div class="function-calls">
+                        <p>
+                          <code>updatePID()</code> → read both wheel encoders and compare travel and turn against their targets</p>
+                        <p>Apply PD corrections to the left and right motor PWM</p>
+                      </div>
+                    </div>
+                    <p class="flow-arrow" aria-hidden="true">↻</p>
+                  </section>
+                </div>
+              </section>
+            </section>
+          </div>
+        </article>
+      </main>
+    </div>
+    <footer class="w-full pt-12">
+      <div class="mx-auto flex home-width flex-col items-center justify-center px-8 pb-32 sm:flex-row-reverse sm:justify-between">
+        <section class="flex gap-6">
+          <a class="text-muted-foreground hover:text-foreground" href="https://www.linkedin.com/in/hto06/" rel="noopener noreferrer" target="_blank" title="LinkedIn">
+            <span class="sr-only">LinkedIn</span>
+            <svg aria-hidden="true" class="lucide lucide-linkedin size-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect height="12" width="4" x="2" y="9"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a class="text-muted-foreground hover:text-foreground" href="https://github.com/tigy1" rel="noopener noreferrer" target="_blank" title="GitHub">
+            <span class="sr-only">GitHub</span>
+            <svg aria-hidden="true" class="lucide lucide-github size-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+          </a>
+          <a class="text-muted-foreground hover:text-foreground" href="mailto:henrytsc06@gmail.com" rel="noopener noreferrer" target="_blank" title="Email">
+            <span class="sr-only">Email</span>
+            <svg aria-hidden="true" class="lucide lucide-mail size-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+              <rect height="16" rx="2" width="20" x="2" y="4"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </a>
+        </section>
+        <section class="mt-8 text-center sm:mt-0 sm:text-left">
+          <p class="text-xs text-muted-foreground">© 2026 Henry To | (858) 603 - 8605</p>
+        </section>
+      </div>
+    </footer>
+    <script defer src="../../app.js?v=41"></script>
+  </body>
+</html>
